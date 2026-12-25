@@ -1,3 +1,6 @@
+// Adapted from EmpaAva_System (19e2d7f), Copyright 2026 EmpaAva contributors.
+// Licensed under Apache-2.0. See LICENSE and NOTICE in modules/user_review.
+// Modified by DIP Group 5 to add the optional transcript and emotion review interface.
 import * as THREE from "./vendor/three.module.js?v=3depb-render-drag-20260614-03";
 import { OrbitControls } from "./vendor/OrbitControls.js?v=3depb-render-drag-20260614-03";
 import { PLYLoader } from "./vendor/PLYLoader.js?v=3depb-render-drag-20260614-03";

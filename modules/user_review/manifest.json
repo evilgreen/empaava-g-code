@@ -16,7 +16,7 @@
   },
   {
     "path": "apps/booth/app.js",
-    "sha256": "47974903c4be190dacb334cb8d4b87cc99eb4b0756db3d5cbf7cdc5484bcef86",
+    "sha256": "eae773169191f3e2b578695d32a5397a034a349d060d1df1f92ba95963daae7f",
     "allowed": [
       "34c2e4ebfc4b155738a6fdfb4c959fe3e98e313674bcfcd5138c2738730d00ea",
       "36bb20fbaeeb64c4daa8ea8abab1412a0766920fabb1c76b064d314544ee7eeb"
@@ -38,7 +38,7 @@
   },
   {
     "path": "apps/booth/server.py",
-    "sha256": "b5afceec74272e6b908c6675178328707067f7dd5880700b32aec35a5f429af6",
+    "sha256": "78f2da55d163d347eefd88cfc23bd5a8224a7e23f59e6335d05a0e19b33432b5",
     "allowed": [
       "02293957fab91ab3b8c9c2e479f6a5a38ef740394b6630d7333f55d832547308",
       "3a1862347120dbbb7ac0b7d133dc44acf701163cdc8fe5fd01a0711ee7a54859"

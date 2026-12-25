@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Adapted from EmpaAva_System (19e2d7f), Copyright 2026 EmpaAva contributors.
+# Licensed under Apache-2.0. See LICENSE and NOTICE in modules/user_review.
+# Modified by DIP Group 5 to route optional transcript and emotion review requests.
 import atexit
 import json
 import hashlib
