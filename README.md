@@ -11,7 +11,7 @@
 | 部分 | 交件內容 | 建議查看 |
 |---|---|---|
 | A · Final Presentation | 11 頁離線 PowerPoint | 放映第 4 頁的解析度影片，或在第 6 頁分別播放左右兩支對照影片。 |
-| B · Final Report | 12 頁 PDF、可編譯的 LaTeX 原始檔 | 第 4 至 7 頁為三項研究結果，第 8 頁為消融與串接條件，第 10 至 11 頁為補充實驗和限制。 |
+| B · Final Report | 12 頁英文 PDF | 第 4 至 7 頁為三項研究結果，第 8 頁為消融與串接條件，第 10 至 11 頁為補充實驗和限制。 |
 | C · Demonstration and Supporting Materials | 四張校正截圖、十支影片、閉唇示意圖、原始碼、設定、量測值及重算腳本 | 課程 ZIP 請先進入 `C_Demonstration_and_Supporting_Materials/code/`。GitHub 下載者從本目錄直接執行。 |
 
 ### 用 CPU 重算數據
