@@ -1,8 +1,14 @@
-# EmpaAva · 嘴形控制與渲染解析度實驗
+# EmpaAva · 使用者校正、嘴形控制與渲染解析度
 
-本專案包含兩項 3D 虛擬人研究。[EmpaAva G](empaava_g/) 調整說話時的嘴形與下巴動作，[解析度實驗](experiments/resolution_optimization/) 則量測降低渲染解析度能節省多少時間，以及畫質會發生什麼變化。兩項研究可以分開使用。
+本專案研究 EmpaAva 虛擬人對話的三個環節。說話者可以在分析前校正辨識結果，角色可依發音調整嘴形，渲染器則可用不同解析度輸出影片。三項實驗各有自己的輸入與評估方式，可分開執行。
 
-**[下載原始碼與數據](https://github.com/evilgreen/empaava-g-code/archive/refs/heads/main.zip)** · [G 版安裝與操作](操作說明.md) · [整合範例](examples/empaava_hook.py) · [G 版驗證](驗證.md) · [解析度測試結果](experiments/resolution_optimization/README.md) · [資料來源與使用範圍](SOURCES.md)
+**[下載原始碼與數據](https://github.com/evilgreen/empaava-g-code/archive/refs/heads/main.zip)** · [使用者校正模組](modules/user_review/README.md) · [G 版安裝與操作](操作說明.md) · [整合範例](examples/empaava_hook.py) · [G 版驗證](驗證.md) · [解析度測試結果](experiments/resolution_optimization/README.md) · [資料來源與使用範圍](SOURCES.md)
+
+## 使用者校正與語意分析
+
+[Booth 擴充模組](modules/user_review/)提供兩種模式。A 直接分析 Whisper 逐字稿與 emotion2vec 聲學情緒。B 讓說話者先修正文字、填寫感受或補充情境，再請語言模型判讀情緒、事件、原因與回覆策略。分析到策略為止，不產生最終回覆或影片。
+
+請依[模組安裝與啟動說明](modules/user_review/README.md)部署至上游 EmpaAva_System。辨識與校正資料會送往指定的模型 API，測試前請確認資料可供該服務使用。
 
 ## 嘴形與下巴控制
 
@@ -25,8 +31,12 @@ G 在 FLAME 臉部動作合併後、渲染前執行。它讀取原始動作檔�
 | [`examples/`](examples/) | [empaava_hook.py](examples/empaava_hook.py) 示範兩個整合步驟。`after_tts` 準備共用語音，`after_merge` 在渲染前套用 G。 |
 | [`tests/`](tests/) | [test_controller.py](tests/test_controller.py) 用合成訊號、姿勢和動作陣列測試轉檔、命令列、輸入檢查、輸出一致性與原檔保護。 |
 | [`tools/`](tools/) | [prepare_poses.py](tools/prepare_poses.py) 從指定影格擷取參考姿勢，[check_module.py](tools/check_module.py) 檢查提交路徑，[verify_archive.py](tools/verify_archive.py) 供備有原始封存資料的使用者逐幀核對動作。 |
-| [`modules/`](modules/) | 預留給擴充模組。目前只有說明範本，新增功能時每個模組各用一個子目錄。 |
+| [`modules/`](modules/) | 獨立擴充模組，各自管理安裝方式及依賴。 |
 | [`modules/_template/`](modules/_template/) | [模組說明範本](modules/_template/README.md)，供開發者填寫安裝方式、輸入輸出格式及測試步驟。 |
+| [`modules/user_review/`](modules/user_review/) | 使用者校正模組。[安裝器](modules/user_review/install.py)依[檔案清單](modules/user_review/manifest.json)核對內容並備份既有程式。 |
+| [`modules/user_review/payload/`](modules/user_review/payload/) | 按上游目錄結構排列的七個部署檔案。 |
+| [`payload/apps/`](modules/user_review/payload/apps/) | [booth/](modules/user_review/payload/apps/booth/) 包含前端校正視窗、後端分析端點與相關支援程式。 |
+| [`payload/scripts/`](modules/user_review/payload/scripts/) | 語意分析程式及 A、B 兩種模式的啟動腳本。 |
 | [`.github/`](.github/) | [Pull Request 範本](.github/pull_request_template.md)，用來說明修改範圍、相容性與驗證結果。 |
 | [`experiments/`](experiments/) | 獨立實驗的程式、設定說明與量測資料。 |
 | [`experiments/resolution_optimization/`](experiments/resolution_optimization/) | 解析度實驗的測試條件、四組結果與重現方式。下列路徑相對於此目錄。 |
@@ -35,7 +45,7 @@ G 在 FLAME 臉部動作合併後、渲染前執行。它讀取原始動作檔�
 | [`results/rendering/`](experiments/resolution_optimization/results/rendering/) | [每次量測](experiments/resolution_optimization/results/rendering/metrics.csv)與[逐幀耗時](experiments/resolution_optimization/results/rendering/frame_times.csv)。 |
 | [`results/quality/`](experiments/resolution_optimization/results/quality/) | [畫質摘要](experiments/resolution_optimization/results/quality/quality_summary.csv)與[逐幀畫質](experiments/resolution_optimization/results/quality/quality_per_frame.csv)。 |
 
-根目錄的 [pyproject.toml](pyproject.toml) 和 [requirements.txt](requirements.txt) 定義 G 套件與依賴版本。重跑解析度實驗需另備渲染服務及授權輸入，畫質分析另需 Pillow。提交變更前請閱讀[協作規定](CONTRIBUTING.md)。
+根目錄的 [pyproject.toml](pyproject.toml) 和 [requirements.txt](requirements.txt) 僅適用於 G 套件。使用者校正模組需另外安裝。重跑解析度實驗需另備渲染服務及授權輸入，畫質分析另需 Pillow。提交變更前請閱讀[協作規定](CONTRIBUTING.md)。
 
 ## EmpaAva G 快速開始
 

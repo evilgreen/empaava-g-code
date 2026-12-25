@@ -1,6 +1,16 @@
 # 資料來源與使用範圍
 
-本專案提供英文語音對齊、嘴形與下巴修正的程式，以及執行用的統計量。使用者自行準備取得授權的輸入。請勿提交包含人物影像、語音或個別姿勢的資料。
+本專案提供使用者校正模組、嘴形與下巴控制程式和統計量，以及渲染解析度實驗的程式與量測資料。使用者自行準備取得授權的輸入。請勿提交人物影像、錄音、逐字稿、個別姿勢或服務金鑰。
+
+## 使用者校正模組
+
+[Booth 擴充模組](modules/user_review/)的 `app.js` 與 `server.py` 改自 [EmpaAva_System 的 Booth](https://github.com/1114531938/EmpaAva_System/tree/19e2d7f2309e7d716d61a8d9d01a6d2d9a2da411/apps/booth)。模組目錄保留上游的 [Apache 2.0 授權](modules/user_review/LICENSE)與 [NOTICE](modules/user_review/NOTICE)。
+
+辨識結果、校正內容與相關中繼資料會傳給指定的語言模型服務。原始錄音與影片保存在本機。使用前請取得參與者同意，了解所選服務的資料處理方式，並參閱[資料流與保存說明](modules/user_review/README.md#資料流與保存)。
+
+## 渲染解析度量測
+
+[四份 CSV](experiments/resolution_optimization/results/)記錄四種渲染尺寸的執行時間，以及R80、R60、R40 相對原尺寸 R100 的逐幀畫質。資料由[量測程式](experiments/resolution_optimization/scripts/)產生。重跑需自行準備合法取得的角色、相機與動作檔，詳見[實驗設定](experiments/resolution_optimization/README.md)。
 
 ## 統計量
 
