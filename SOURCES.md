@@ -25,3 +25,9 @@
 - [FLAME](https://flame.is.tue.mpg.de/) — Li et al., *Learning a model of facial shape and expression from 4D scans*, ACM Transactions on Graphics, 2017.
 - [DEEPTalk](https://github.com/1114531938/EmpaAva_System/tree/main/integrations/deeptalk) 提供上游語音動作生成。公開測試以合成陣列取代上游輸入。
 - [PocketSphinx](https://github.com/cmusphinx/pocketsphinx) 用於英文逐字稿與語音時間對齊。依賴版本見 [requirements.txt](requirements.txt)。
+
+## 公開重算資料
+
+[測試清單](experiments/lip_motion/cases.csv) 僅以來源 ID、角色、音色、配對順序及檔案指紋標記樣本。英文回覆由讀者從 [AvaMERG 的 test.json](https://huggingface.co/datasets/ZhangHanXD/AvaMERG/tree/main) 在本機取得。合成提示為本組設定。校準姿勢重建工具只列來源、索引和計算方式。
+
+[量測表](reproduction/data/)與[匿名視窗資料](experiments/evaluate_motion/scores/)包含本組實驗的數值及對四個案例的摘要。視窗值已移除時序，僅保留影音距離和跨參考講者的平均絕對誤差。沒有原始特徵向量、真人軌跡或受試者逐字稿。音素誤差的參考來自 [CREMA-D](https://github.com/CheyneyComputerScience/CREMA-D)，資料庫出處和條款見上方「統計量」。模型及版本出處見[評估指南](experiments/evaluate_motion/README.md)和[上游環境](UPSTREAM.md)。

@@ -1,0 +1,5 @@
+case,intervention,acoustic_label,score,semantic_label,strategy_summary
+A,none,neutral,0.9951,hopeful,acknowledge mixed feelings
+B1,correct the verb,neutral,0.9181,gentle,restate the wish
+B2,state two feelings,neutral,0.9823,hopeful,acknowledge mixed feelings
+B3,clarify the concern,neutral,0.9842,gentle,restate the wish despite conflicting fields
