@@ -1,0 +1,47 @@
+[
+  {
+    "path": "scripts/booth_analysis_runner.py",
+    "sha256": "cd006cd02724027b70d7ac8e73277d9342b7750050a43b20f776c29c23bc7b3c",
+    "allowed": []
+  },
+  {
+    "path": "scripts/start_booth_corrected_analysis.sh",
+    "sha256": "a33be6fcd1e9c14244a194bbba8b8526f8815996095eb6fe5be75f2fffe85317",
+    "allowed": []
+  },
+  {
+    "path": "scripts/start_booth_original_analysis.sh",
+    "sha256": "67320f4c67ca5cc464be8c8d7ee8668e328554e24ed65b53b4ff09862486a569",
+    "allowed": []
+  },
+  {
+    "path": "apps/booth/app.js",
+    "sha256": "47974903c4be190dacb334cb8d4b87cc99eb4b0756db3d5cbf7cdc5484bcef86",
+    "allowed": [
+      "34c2e4ebfc4b155738a6fdfb4c959fe3e98e313674bcfcd5138c2738730d00ea",
+      "36bb20fbaeeb64c4daa8ea8abab1412a0766920fabb1c76b064d314544ee7eeb"
+    ]
+  },
+  {
+    "path": "apps/booth/booth_optional2.js",
+    "sha256": "30d89b4853c547ec9f03d2aa0ba54ffe481b353c00ccdd727ee31932415bd0be",
+    "allowed": [
+      "9edf0a8a8e2fdbe0b97bf3bf8b0728a0f477d420fb37930ac5d6de00c3c08787"
+    ]
+  },
+  {
+    "path": "apps/booth/booth_optional2.py",
+    "sha256": "669c596f1e6fc20347dbde385aba836cfff03b55efa4d6cc988446c76b8bef79",
+    "allowed": [
+      "3f8efa2ca00e5b84dd43b0d04d9f8da7b611172c141437d80c4daac7fe005219"
+    ]
+  },
+  {
+    "path": "apps/booth/server.py",
+    "sha256": "b5afceec74272e6b908c6675178328707067f7dd5880700b32aec35a5f429af6",
+    "allowed": [
+      "02293957fab91ab3b8c9c2e479f6a5a38ef740394b6630d7333f55d832547308",
+      "3a1862347120dbbb7ac0b7d133dc44acf701163cdc8fe5fd01a0711ee7a54859"
+    ]
+  }
+]
